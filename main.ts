@@ -1,4 +1,4 @@
-import{mkdirSync as M,readdirSync as RD,readFileSync as RF,writeFileSync as WF}from'node:fs';
+import{mkdirSync as M,readdirSync as J,readFileSync as F,writeFileSync as K}from'node:fs';
 const IN=process.env.MAKEFUN_INPUT_DIR??'/input',OUT=process.env.MAKEFUN_OUTPUT_DIR??'/output';
 const D={e:'#DIV/0!'},V={e:'#VALUE!'},R={e:'#REF!'},NM={e:'#NAME?'},NA={e:'#N/A'},NU={e:'#NUM!'},CI={e:'#CIRC!'};
 const ie=v=>v&&v.e,ky=(c,r)=>r*32+c,ca=s=>({c:s.charCodeAt(0)-64,r:+s.slice(1)});
@@ -12,7 +12,7 @@ const fm=[...at.values()].filter(x=>x.F);
 for(const f of fm){const s=[],q=[];nm(f.X,s,q);const o=new Set;for(const x of s){const g=at.get(ky(x.c,x.r));if(g&&g.F)o.add(g)}for(const x of q)for(const g of fm)if(g.c>=x.c1&&g.c<=x.c2&&g.r>=x.r1&&g.r<=x.r2)o.add(g);f.d=o}
 const ci=new Set;
 for(const f of fm){const sn=new Set,st=[...f.d];while(st.length){const x=st.pop();if(x==f){ci.add(f);break}if(!sn.has(x)){sn.add(x);st.push(...x.d)}}}
-let m,u;
+let u;
 const cv=(c,r)=>{const x=at.get(ky(c,r));if(!x)return null;if(!x.F)return x.Y;if(ci.has(x))return CI;if(x.Y===void 0){try{x.Y=rs(ev(x.X))}catch(e){x.Y=e}}return x.Y};
 const rs=v=>v==null?0:v??V;
 const NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
@@ -53,7 +53,7 @@ function ev(n){switch(n.k){case'l':return n.v;case'r':return cv(n.c,n.r);case'g'
 function bn(op,a,b){if(op=='&'){const s=tx(a);if(ie(s))return s;const t=tx(b);return ie(t)?t:s+t}if('=<>'.includes(op[0])){if(ie(a))return a;if(ie(b))return b;const o=od(a,b);return op=='='?o===0:op=='<>'?o!==0:op=='<'?o<0:op=='>'?o>0:op=='<='?o<=0:o>=0}const x=tn(a),y=tn(b);if(op=='+')return fi(x+y);if(op=='-')return fi(x-y);if(op=='*')return fi(x*y);if(op=='/')return y===0?D:fi(x/y);if(x===0)return y===0?NU:y<0?D:0;const p=x**y;return p!==p?NU:fi(p)}
 return{valueOf:x=>cv(x.c,x.r)}}
 const S0=61,S1=2958465,EP=-25569,ci2=n=>new Date((n+EP)*864e5);
-const ft=v=>ie(v)?v.e:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?v?'TRUE':'FALSE':v==null?'0':''+(v===0?0:v);
+const ft=v=>ie(v)?v.e:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?v?'TRUE':'FALSE':v==null?'0':''+v;
 const co2=c=>c[0]=="'"?c.slice(1):c=='TRUE'?!0:c=='FALSE'?!1:/^-?\d+(\.\d+)?$/.test(c)?+c:c;
 function rw(t){const o=[];for(const l of t.split('\n')){if(l==='')continue;const i=l.indexOf('\t'),ref=l.slice(0,i),c=l.slice(i+1),f=c[0]=='=';o.push({ref,c:ref.charCodeAt(0)-64,r:+ref.slice(1),F:f,X:f?prs(c.slice(1)):null,Y:f?void 0:co2(c)})}return o}
-for(const id of RD(IN).sort()){const cl=rw(RF(IN+'/'+id+'/workbook.txt','utf8')),sh=mk(cl),o=OUT+'/'+id;M(o,{recursive:!0});WF(o+'/values.txt',cl.filter(x=>x.F).map(x=>x.ref+'\t'+ft(sh.valueOf(x))+'\n').join(''))}
+for(const id of J(IN).sort()){const cl=rw(F(IN+'/'+id+'/workbook.txt','utf8')),sh=mk(cl),o=OUT+'/'+id;M(o,{recursive:!0});K(o+'/values.txt',cl.filter(x=>x.F).map(x=>x.ref+'\t'+ft(sh.valueOf(x))+'\n').join(''))}
