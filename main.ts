@@ -12,7 +12,7 @@ const fm=[...at.values()].filter(x=>x.F);
 for(const f of fm){const s=[],q=[];nm(f.X,s,q);const o=new Set;for(const x of s){const g=at.get(ky(x.c,x.r));if(g&&g.F)o.add(g)}for(const x of q)for(const g of fm)if(g.c>=x.c1&&g.c<=x.c2&&g.r>=x.r1&&g.r<=x.r2)o.add(g);f.d=o}
 const ci=new Set;
 for(const f of fm){const sn=new Set,st=[...f.d];while(st.length){const x=st.pop();if(x==f){ci.add(f);break}if(!sn.has(x)){sn.add(x);st.push(...x.d)}}}
-let m,u;
+let u;
 const cv=(c,r)=>{const x=at.get(ky(c,r));if(!x)return null;if(!x.F)return x.Y;if(ci.has(x))return CI;if(x.Y===void 0){try{x.Y=rs(ev(x.X))}catch(e){x.Y=e}}return x.Y};
 const rs=v=>v==null?0:v??V;
 const NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
