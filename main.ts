@@ -1,19 +1,54 @@
-import{brotliDecompressSync as D}from'node:zlib';
-const P=[
-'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',
-].join('');
-new Function(D(Buffer.from(P,'base64')).toString())();
+import f from'fs';const{MAKEFUN_INPUT_DIR:I,MAKEFUN_OUTPUT_DIR:O}=process.env,V='#VALUE!',N='#NAME?',A='#N/A',M='#NUM!',D='#DIV/0!',R='#REF!',C='#CIRC!',z=v=>v&&v[0]=='#',n=v=>v===+v,s=v=>v===v+'',b=v=>v===!!v,TH=e=>{throw e},fn=x=>isFinite(x)?x:M,W={TRUE:!0,FALSE:!1},
+RX=/([\d.]+)|"([^"]*)"|([A-Z]\d+)(?::([A-Z]\d+))?|([A-Z]+)|([<>=]{1,2}|[-+*/^&%(),])/g,
+CN=t=>t[0]<'0'?t.slice(1):W[t]??(+t==t?+t:t),
+B=x=>{const at={},cc={},fl=[];
+for(const[,r,t]of x.matchAll(/([A-Z]\d+)\t(.*)/g))at[+r.slice(1)*32+r.charCodeAt()-64]=CN(t),t[0]=='='&&fl.push(r);
+const K=r=>+r.slice(1)*32+r.charCodeAt()-64,
+GR=/([A-Z])(\d+)(?::([A-Z])(\d+))?/g,
+dp=r=>{const o=[];for(const[,a,b,c,d]of(((at[K(r)]||'')+'').replace(/"[^"]*"/g,'')).matchAll(GR)){if(c){for(const y of fl)if(y.charCodeAt()-64>=a.charCodeAt()-64&&y.charCodeAt()-64<=c.charCodeAt()-64&&+y.slice(1)>=+b&&+y.slice(1)<=+d)o.push(y)}else o.push(a+b)}return o},
+cy=r=>{const S={},T=[r];while(T.length){const x=T.pop();if(S[x])continue;S[x]=1;const o=dp(x);if(o.includes(r))return 1;for(const y of o)T.push(y)}return 0};
+for(const r of fl)cy(r)&&(cc[K(r)]=1);
+const Q=r=>[r.charCodeAt()-64,+r.slice(1)],
+cv=(c,w)=>{const k=w*32+c,u=at[k];if(u==null||u[0]!='=')return u;
+if(cc[k])return C;at[k]=C;try{at[k]=P(u.slice(1))}catch(e){at[k]=e}return at[k]},
+dv=v=>z(v)?TH(v):v,
+num=v=>n(v=dv(v))?v:v==null?0:b(v)?+v:v.endsWith('%')?+v.slice(0,-1)/100:(v=+v)==v?v:TH(V),
+txt=v=>s(v=dv(v))?v:v==null?'':b(v)?v?'TRUE':'FALSE':+v.toPrecision(15)+'',
+bl=v=>b(v=dv(v))?v:v==null?!1:n(v)?!!v:W[v.toUpperCase()]??TH(V),
+od=(a,b)=>{a=a??0;const y=n(b)-n(a);return y||(a=s(a)?a.toLowerCase():a,b=s(b)?b.toLowerCase():b,(a>b)-(a<b))},
+cs=q=>{const o=[];for(let w=q[1];w<=q[3];w++)for(let c=q[0];c<=q[2];)o.push(cv(c++,w));return o},
+xp=(a,f=g=>g)=>a.flatMap(g=>g&&g.R?cs(g.R):[f(g)]),
+ns=a=>xp(a,num).filter(v=>z(v)?TH(v):n(v)),
+lk=(v,l,t)=>t?l.filter(y=>od(y,v)*t<=0).length:l.findIndex(y=>!od(y,v))+1,
+n0=X=>num(X)|0,sm=s=>fn(s.reduce((p,q)=>p+q,0)),
+pt=(a,k)=>+new Date((num(a[0])-25569)*864e5).toJSON().slice(0,10).split('-')[k],
+ac=(q,w,c)=>w<1|c<1?TH(V):w>q[3]-q[1]+1|c>q[2]-q[0]+1?TH(R):cv(q[0]+c-1,q[1]+w-1),
+F={SUM:a=>sm(ns(a)),AVERAGE:a=>sm(ns(a))/ns(a).length,MIN:a=>Math.min(...ns(a)),MAX:a=>Math.max(...ns(a)),
+COUNT:a=>xp(a,Number).filter(n).length,
+IF:a=>bl(a[0])?a[1]:a[2],
+VLOOKUP:a=>{const q=a[1].R,p=bl(a[3]??!0),k=lk(a[0],cs([q[0],q[1],q[0],q[3]]),+p);return k?ac(q,k,n0(a[2])):TH(A)},
+INDEX:a=>ac(a[0].R,n0(a[1]),n0(a[2]??1)),
+MATCH:a=>{const k=lk(a[0],cs(a[1].R),n0(a[2]??1));return k||TH(A)},
+CONCAT:a=>xp(a).map(txt).join(''),
+LEFT:a=>txt(a[0]).slice(0,n0(a[1]??1)),RIGHT:a=>txt(a[0]).slice(-n0(a[1]??1)),LEN:a=>txt(a[0]).length,
+DATE:a=>{const p=a.map(n0),s=Date.UTC(p[0],--p[1],p[2])/864e5+25569;return s<61?TH(M):s},
+YEAR:a=>pt(a,0),MONTH:a=>pt(a,1),DAY:a=>pt(a,2)},
+P=s=>{const t=[...s.matchAll(RX)];t.push([]);let i=0;const op=o=>t[i][6]==o,g=()=>{try{return cp()}catch(e){return e}},
+cl=n=>{const A=[];while(!op(')'))A.push(g()),i+=op(',');i++;return(F[n]||TH(N))(A)},
+pr=()=>{if(op('-')){i++;return-num(pr())||0}const u=t[i++];let v;
+if(u[1]||u[2])v=u[1]?+u[1]:u[2];
+else if(u[3])v=u[4]?{R:[...Q(u[3]),...Q(u[4])]}:cv(...Q(u[3]));
+else if(u[5])v=op('(')?(i++,cl(u[5])):W[u[5]]??TH(N);
+else{v=cp();i++}
+for(;op('%');i++)v=num(v)/100;return v};
+const cp=['^','*/','+-','&','=<><=>='].reduce((h,o)=>()=>{let a=h(),y;while(o.includes(y=t[i][6]))i++,a=bn(y,a,h());return a},pr);
+return cp()},
+bn=(o,a,b)=>{
+if(o=='&')return txt(a)+txt(b);
+if(o>='<'&&o!='^'){const y=od(dv(a),dv(b));return o=='='?!y:o=='<>'?!!y:eval('y'+o+'0')}
+const y=num(a),w=num(b);
+return o=='/'?(w?fn(y/w):TH(D)):o=='^'?(y?fn(y**w):w?w<0?TH(D):0:TH(M)):fn(eval('y'+o+'w'))},
+ft=v=>v==null?'0':b(v)?v?'TRUE':'FALSE':s(v)?z(v)?v:'"'+v+'"':v+'';
+return fl.map(r=>r+'\t'+ft(cv(r.charCodeAt()-64,+r.slice(1)))+'\n').join('')};
+for(const i of f.readdirSync(I)){const o=B(f.readFileSync(I+'/'+i+'/workbook.txt','utf8').replaceAll('$','')),d=O+'/'+i;
+f.mkdirSync(d,{recursive:!0}),f.writeFileSync(d+'/values.txt',o)}
